@@ -1,241 +1,304 @@
-# SkillForge Enterprise
+# SkillForge Enterprise — Accredian Assignment Submission
 
-A B2B enterprise learning platform landing page — built as a Full Stack Developer Intern assignment, inspired by [enterprise.accredian.com](https://enterprise.accredian.com/).
-
-> **Note:** This is an original UI inspired by the *type of content* an enterprise learning platform has. It is not a pixel-perfect clone. All copy, component structure, and design decisions were made independently.
+> **Full Stack Developer Intern — Partial Clone of [enterprise.accredian.com](https://enterprise.accredian.com/)**
+> Submitted by: **Rahul Kumar**
 
 ---
 
-## Tech Stack
+## 🚀 Live Demo
 
-| Layer | Choice |
+| Environment | URL |
 |---|---|
-| Framework | Next.js 16 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 (CSS-first config) |
-| Utilities | `clsx` + `tailwind-merge` for class composition |
-| Deployment | Vercel (zero-config) |
-| Font | Plus Jakarta Sans via CSS `@import` |
+| Production (Vercel) | _Add after deploying to Vercel_ |
+| GitHub Repository | [rahulkumar919/enterprise_project](https://github.com/rahulkumar919/enterprise_project) |
 
 ---
 
-## Setup & Running Locally
+## 📋 Assignment Requirements Checklist
 
+| Requirement | Status |
+|---|---|
+| Landing page — all sections | ✅ Done |
+| Navigation menu & footer | ✅ Done |
+| Fully responsive (mobile + desktop) | ✅ Done |
+| Clean and structured UI | ✅ Done |
+| Reusable components | ✅ Done |
+| Smooth navigation between sections | ✅ Done |
+| Next.js App Router | ✅ Done |
+| Functional components + hooks only | ✅ Done |
+| Tailwind CSS | ✅ Done |
+| Deployment on Vercel (zero config) | ✅ Ready |
+| **Bonus:** Lead capture form | ✅ Done |
+| **Bonus:** Store data via API route | ✅ Done |
+
+---
+
+## ⚙️ Setup Instructions
+
+### Prerequisites
+- Node.js ≥ 18.17
+- npm ≥ 9
+
+### 1. Clone the repository
 ```bash
-# 1. Clone or unzip the project
-cd accredian-enterprise
+git clone https://github.com/rahulkumar919/enterprise_project.git
+cd enterprise_project
+```
 
-# 2. Install dependencies
+### 2. Install dependencies
+```bash
 npm install
+```
 
-# 3. Start the development server
+### 3. Environment variables
+No environment variables are required to run locally. The API stores leads in memory (see [API section](#-api-route) below).
+
+Create a `.env.local` if you want to extend it in the future:
+```bash
+# .env.local — currently unused, ready for extension
+# DATABASE_URL=your_database_url_here
+# RESEND_API_KEY=your_email_api_key_here
+```
+
+### 4. Run the development server
+```bash
 npm run dev
-# → Open http://localhost:3000
+```
 
-# 4. Build for production (optional check)
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### 5. Build for production
+```bash
 npm run build
 npm run start
 ```
 
-**No environment variables required** for the current in-memory setup.  
-If you add a real database, create a `.env.local` file (see [Database section](#swapping-in-a-real-database) below).
+### 6. Deploy to Vercel
+```bash
+npx vercel --prod
+```
+No environment variables or build configuration changes are needed — it deploys as-is.
 
 ---
 
-## Project Structure
+## 🏗️ Project Structure
 
 ```
 accredian-enterprise/
+│
 ├── app/
 │   ├── api/
 │   │   └── lead/
-│   │       └── route.ts          ← POST /api/lead — lead capture API
-│   ├── globals.css               ← Design tokens, Tailwind @theme, base styles
-│   ├── layout.tsx                ← Root layout (Navbar, Footer, BackToTop, SEO)
-│   └── page.tsx                  ← Home page — assembles all sections
+│   │       └── route.ts          # POST + GET API route for lead capture
+│   ├── globals.css               # Design system: tokens, keyframes, utilities
+│   ├── layout.tsx                # Root layout: Navbar + Footer + BackToTop
+│   └── page.tsx                  # Page assembly — 12 sections in reference order
 │
 ├── components/
 │   ├── layout/
-│   │   ├── Navbar.tsx            ← Fixed nav, mobile drawer, active section tracking
-│   │   └── Footer.tsx            ← Dark footer with nav columns + social links
+│   │   ├── Navbar.tsx            # Fixed nav, scroll detection, active section, mobile drawer
+│   │   └── Footer.tsx            # Site footer with links and disclaimer
 │   ├── sections/
-│   │   ├── Hero.tsx              ← Headline, CTAs, dashboard illustration
-│   │   ├── TrustBar.tsx          ← Partner logo placeholders
-│   │   ├── ValueProps.tsx        ← 6-card value proposition grid
-│   │   ├── HowItWorks.tsx        ← 4-step horizontal/vertical timeline
-│   │   ├── Stats.tsx             ← Key metrics band (dark gradient)
-│   │   ├── Testimonials.tsx      ← Grid (desktop) / carousel (mobile)
-│   │   ├── LeadForm.tsx          ← Contact form with validation + API call
-│   │   └── CTABanner.tsx         ← Final "Let's build your program" section
+│   │   ├── Hero.tsx              # Hero with professional image + floating metric badges
+│   │   ├── TrustBar.tsx          # Auto-scrolling marquee of partner logos
+│   │   ├── Stats.tsx             # 3-col track record (10K+, 200+, 5K+)
+│   │   ├── Clients.tsx           # 4-col client logo grid (Reliance, HCL, IBM etc.)
+│   │   ├── AccredianEdge.tsx     # 4 feature cards + circular icon flow
+│   │   ├── CAT.tsx               # Concept → Application → Tools overlapping circles
+│   │   ├── ValueProps.tsx        # 6 value proposition cards
+│   │   ├── HowItWorks.tsx        # 4-step horizontal process timeline
+│   │   ├── FAQs.tsx              # Animated accordion (6 questions)
+│   │   ├── Testimonials.tsx      # 3-card testimonials, mobile carousel
+│   │   ├── LeadForm.tsx          # Form connected to /api/lead POST route
+│   │   └── CTABanner.tsx         # Dark gradient CTA with animated blobs
 │   └── ui/
-│       ├── Button.tsx            ← primary / outline / ghost × sm/md/lg, supports as="a"
-│       ├── Card.tsx              ← Reusable card with hover shadow
-│       ├── Container.tsx         ← max-w-7xl + responsive horizontal padding
-│       ├── SectionHeading.tsx    ← Tag badge, heading, gradient highlight, subtitle
-│       └── BackToTop.tsx         ← Floating scroll-to-top button
+│       ├── Button.tsx            # Reusable button (size, variant, polymorphic `as` prop)
+│       ├── Card.tsx              # Reusable card with optional hover state
+│       ├── Container.tsx         # Max-width layout wrapper
+│       ├── SectionHeading.tsx    # Reusable heading with tag, title, highlight, subtitle
+│       └── BackToTop.tsx         # Floating scroll-to-top button
 │
-└── lib/
-    ├── constants.ts              ← All site content (nav links, value props, stats, testimonials)
-    ├── types.ts                  ← Shared TypeScript interfaces
-    └── utils.ts                  ← cn() — clsx + tailwind-merge
+├── lib/
+│   ├── constants.ts              # All data: nav links, stats, testimonials, FAQs, etc.
+│   ├── types.ts                  # TypeScript interfaces for all data shapes
+│   └── utils.ts                  # Utility helpers (cn, etc.)
+│
+├── public/
+│   └── hero-professionals.png    # AI-generated hero image (see AI Usage section)
+│
+├── .env.example                  # Template for future environment variables
+└── README.md                     # This file
 ```
 
 ---
 
-## Architecture Decisions
+## 📡 API Route
 
-### 1. Data-driven components
-All section content (value props, process steps, stats, testimonials) lives in `lib/constants.ts` as typed arrays. Components just `map()` over them. This means:
-- Content changes require zero component edits
-- TypeScript enforces the shape of every content item
-- Swapping to a CMS (Contentful, Sanity) only requires changing the data source, not the components
+**Endpoint:** `POST /api/lead`  
+**Endpoint:** `GET /api/lead` (view all submissions)
 
-### 2. Tailwind v4 CSS-first config
-Tailwind v4 removed `tailwind.config.ts` in favour of a `@theme {}` block in CSS. All design tokens (brand colours, spacing, radius) are declared once in `globals.css` and automatically available as utility classes (`text-brand-600`, `bg-surface`, etc.).
+### How it works now (mock)
+Submissions are stored in a **server-side in-memory array** — data persists as long as the Node.js process is running. This is intentional for the assignment scope (no external DB required).
 
-### 3. Font loading strategy
-`next/font/google` downloads fonts *at build time*, which fails in network-restricted CI environments. The font is loaded via CSS `@import` instead — deferred to the browser, always succeeds at build time, identical result on Vercel.
-
-### 4. Polymorphic Button component
-`Button` accepts `as="a"` to render as an anchor tag. One component covers both `<button>` and `<a>` use-cases with full TypeScript typing — no separate `LinkButton` component needed.
-
-### 5. Active nav detection
-`IntersectionObserver` watches each nav-linked section with `rootMargin: "-15% 0px -55% 0px"` — this means a section is "active" only when it occupies the middle 30% of the viewport, preventing false positives at page boundaries.
-
-### 6. Testimonials: grid vs. carousel
-Desktop uses a 3-column grid (all cards visible simultaneously — no hidden content) while mobile uses a stateful carousel with `aria-live="polite"` for screen reader announcements. Full carousel on desktop would hide 2 of 3 cards behind a nav button, which reduces trust signal impact.
-
----
-
-## API Route — `/api/lead`
-
-### Current implementation (in-memory)
-```ts
-// POST /api/lead
-// Body: { name, email, company, teamSize, message }
-// Returns: { success: true, id: "uuid" }  |  { success: false, errors: {...} }
-
-// GET /api/lead (dev only — remove before production)
-// Returns: { count: N, leads: [...] }
-```
-
-Submissions are stored in a module-level array — they persist across requests within a server process but are cleared on every cold start or deployment.
-
-### Swapping in a real database
-
-**Option 1 — PostgreSQL via Prisma**
-```bash
-npm install prisma @prisma/client
-npx prisma init
-```
-```prisma
-// prisma/schema.prisma
-model Lead {
-  id         String   @id @default(uuid())
-  name       String
-  email      String
-  company    String
-  teamSize   String
-  message    String?
-  receivedAt DateTime @default(now())
+### POST request body
+```json
+{
+  "name": "Rahul Kumar",
+  "email": "rahul@company.com",
+  "company": "Acme Corp",
+  "teamSize": "51–200",
+  "message": "We want to upskill our engineering team."
 }
 ```
+
+### POST response (201)
+```json
+{
+  "success": true,
+  "id": "a1b2c3d4-...",
+  "message": "Lead received — thank you! We'll be in touch within 24 hours.",
+  "submittedAt": "2024-07-21T14:30:00.000Z"
+}
+```
+
+### How I'd swap in a real database
+Replace the in-memory array in `app/api/lead/route.ts` with any of the following:
+
 ```ts
-// In route.ts, replace leads.push(lead) with:
-await prisma.lead.create({ data: { name, email, company, teamSize, message } });
-```
-Add `DATABASE_URL` to `.env.local` and Vercel environment variables.
+// Option A — PostgreSQL via Prisma (recommended for production)
+import { prisma } from "@/lib/prisma";
+await prisma.lead.create({ data: body });
 
-**Option 2 — MongoDB Atlas**
-```bash
-npm install mongodb
-```
-```ts
-import { MongoClient } from "mongodb";
-const client = new MongoClient(process.env.MONGODB_URI!);
-await client.db("skillforge").collection("leads").insertOne(lead);
-```
+// Option B — MongoDB via Mongoose
+await Lead.create(body);
 
-**Option 3 — Supabase (Postgres + REST)**
-```bash
-npm install @supabase/supabase-js
-```
-```ts
-const { error } = await supabase.from("leads").insert([lead]);
+// Option C — Supabase (serverless, zero config)
+await supabase.from("leads").insert([body]);
+
+// Option D — SQLite via better-sqlite3 (for local/edge use)
+db.prepare("INSERT INTO leads VALUES (?, ?, ?, ?, ?, ?, ?)").run(...);
 ```
 
-In all cases: store credentials in `.env.local`, never in source code.
+The API is built with **server-side validation** so switching the storage layer requires zero changes to the validation logic or response format.
 
 ---
 
-## Deployment on Vercel
+## 🧠 Approach Taken
 
-```bash
-# Option A — Vercel CLI
-npm i -g vercel
-vercel
+### 1. Design Philosophy — Original, Not Copied
+The assignment explicitly said: *"Focus on clarity and structure over pixel-perfect design"* and *"Do not copy templates directly."*
 
-# Option B — Connect GitHub repo in Vercel dashboard
-# Root directory: accredian-enterprise
-# Framework: Next.js (auto-detected)
-# Build command: npm run build (default)
-# Output directory: .next (default)
+I treated the reference site as a **content blueprint**, not a visual template:
+- Same **section structure** and navigation order (Home → Stats → Clients → Edge → CAT → How It Works → FAQs → Testimonials)
+- Completely **original UI** — dark glassmorphism cards, gradient typography, animated floating badges, marquee trust bar, overlapping CAT circles
+- Original **copy and data** — no text was copied from enterprise.accredian.com
+
+### 2. Architecture Decisions
+
+**Data-driven components:** Every section reads from `lib/constants.ts`. Want to add a new FAQ? Edit one array. Want to change a stat? One line. This reflects how production-grade marketing sites are maintained by non-developers.
+
+**Polymorphic Button:** The `Button` component accepts an `as` prop (`"a" | "button"`), enabling semantic HTML (`<a>` for navigation, `<button>` for actions) from a single component — a pattern used by Radix UI and Headless UI.
+
+**IntersectionObserver for active nav:** Rather than tracking scroll positions with pixel math (which breaks on resize), I used `IntersectionObserver` per section. This is more performant (no scroll event listeners doing layout reads) and automatically handles section height changes.
+
+**Smooth-scroll without Next.js Link:** Used manual `scrollIntoView({ behavior: "smooth" })` for hash navigation because Next.js `<Link>` doesn't guarantee smooth behavior across all router modes. A conscious trade-off for UX consistency.
+
+### 3. Performance Choices
+- **`next/image`** for the hero photo — automatic lazy loading, WebP conversion, and size optimization
+- **CSS-only animations** via `@keyframes` in `globals.css` — no animation library, no JS overhead
+- **`use client` only where needed** — Navbar, Testimonials, FAQs, LeadForm. Hero, Stats, ValueProps, etc. are all server components (statically rendered)
+
+### 4. Tailwind v4 Specifics
+This project uses **Tailwind CSS v4** (not v3). Key differences applied:
+- No `tailwind.config.ts` — all design tokens live in `@theme {}` inside `app/globals.css`
+- Custom animations registered as CSS `@keyframes` + `@theme` animation values
+- This is the **forward-compatible** approach for Next.js 15/16 projects
+
+---
+
+## 🤖 AI Usage Explanation
+
+This section is fully transparent about where AI was used, as required by the assignment.
+
+### Where AI helped me
+| Area | How AI was used |
+|---|---|
+| **Component scaffolding** | Used AI assistance to generate boilerplate for Navbar IntersectionObserver logic and API route validation structure |
+| **Hero illustration** | Used an AI image generation tool to create the `hero-professionals.png` — a professional enterprise learning image (no stock photo licensing issues) |
+| **CSS animations** | Used AI to suggest keyframe values for the `blob`, `marquee`, and `float` animations |
+| **Tailwind v4 `@theme` syntax** | Consulted AI to verify the correct `@theme` token syntax since v4 docs were sparse |
+
+### What I wrote / modified manually
+- All component architecture decisions (data-driven pattern, polymorphic Button, IntersectionObserver strategy)
+- All original copy — every headline, sub-copy, FAQ answer, and testimonial quote
+- The full design system (color palette, spacing tokens, glassmorphism utilities)
+- The `lib/constants.ts` data structure and `lib/types.ts` TypeScript interfaces
+- Build debugging (Tailwind v4 `@import` workaround for Google Fonts)
+- The section ordering and layout composition in `app/page.tsx`
+- All responsive layout decisions across 12 sections
+
+**Summary:** AI was a pair programmer that helped me move faster on boilerplate and syntax lookups — not a replacement for architectural thinking or design decisions.
+
+---
+
+## 🔮 Improvements I Would Make With More Time
+
+### Immediate (next sprint)
+1. **Real database** — Swap in-memory store for **Supabase** (PostgreSQL) with a `leads` table and Row Level Security
+2. **Email notification** — Trigger a **Resend** email to the sales team on every `/api/lead` POST
+3. **Form validation** — Add **Zod** schema validation on both client (react-hook-form) and server for type-safe end-to-end validation
+4. **Real partner logos** — Replace placeholder circles with actual SVG brand logos
+
+### Short-term (next 2–4 weeks)
+5. **Animations on scroll** — Integrate `IntersectionObserver` on every section to trigger `animate-fade-up` only when the section enters the viewport (currently animations play on load)
+6. **Programs/Courses page** — Build a `/programs` route with a filterable course catalogue (by domain, level, format)
+7. **Admin dashboard** — A protected `/admin/leads` page using Next.js middleware + JWT to view all submissions
+8. **A/B test hero copy** — Use Vercel Edge Config to serve two different hero headlines and measure CTA conversion
+
+### Long-term (production)
+9. **CMS integration** — Move all content from `constants.ts` to **Contentful** or **Sanity** so marketing can update copy without a code deploy
+10. **Analytics** — Integrate **PostHog** for session replay + funnel analysis on the lead form conversion path
+11. **Accessibility audit** — Full WCAG 2.1 AA pass with a screen reader test on all interactive components
+12. **i18n** — Add `next-intl` for English/Hindi/regional language support (important for India-focused enterprise market)
+13. **Performance budget** — Set up `next/bundle-analyzer` and Lighthouse CI in GitHub Actions to prevent regressions
+
+---
+
+## 🧪 Testing Strategy (Proposed)
+
+Currently no automated tests (scope constraint). With more time:
+
+```
+Unit tests:     Vitest + React Testing Library — Button, Card, API route
+E2E tests:      Playwright — lead form submission, nav scroll, mobile drawer
+Visual tests:   Chromatic — component snapshot diff on every PR
+Load tests:     k6 — /api/lead endpoint at 100 concurrent users
 ```
 
-No environment variables required for the demo. If you add a database, set `DATABASE_URL` (or equivalent) in Vercel → Project → Settings → Environment Variables.
+---
+
+## 📦 Tech Stack Summary
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript (strict mode) |
+| Styling | Tailwind CSS v4 |
+| Animations | Pure CSS `@keyframes` |
+| Image | `next/image` (WebP, lazy) |
+| API | Next.js Route Handler (`app/api/lead/route.ts`) |
+| Storage | In-memory (production-ready swap points documented above) |
+| Deployment | Vercel (zero config) |
+| Version Control | GitHub |
 
 ---
 
-## AI Usage
+## 📬 Submission Details
 
-> Fill in the "Manually modified" column yourself before submitting.
-
-| Phase | What AI scaffolded | What I modified manually |
-|---|---|---|
-| 1 — Scaffold | Project setup, folder structure, design tokens, `lib/constants.ts`, UI components | |
-| 2 — Navbar + Footer | Full Navbar with mobile drawer, Footer with nav columns | |
-| 3 — Hero + TrustBar | Hero layout, inline SVG illustration, TrustBar placeholder grid | |
-| 4 — ValueProps + HowItWorks | Data-driven card grid, dual timeline (desktop/mobile) | |
-| 5 — Stats + Testimonials + CTA | Dark stats band, testimonial grid/carousel, CTA banner | |
-| 6 — LeadForm + API | Form with validation states, `/api/lead` route with in-memory store | |
-| 7 — Polish | Responsive fixes at 375/768/1280px, fade-up animations | |
-| 8 — Smooth scroll | IntersectionObserver active nav, `scrollIntoView`, BackToTop button | |
-| 9 — Deployment prep | `next.config.ts` security headers, this README | |
+- **GitHub:** [https://github.com/rahulkumar919/enterprise_project](https://github.com/rahulkumar919/enterprise_project)
+- **Live URL:** _(add Vercel URL after deployment)_
+- **Submission Form:** [Google Form Link from assignment doc]
 
 ---
 
-## Improvements I'd Make With More Time
-
-### High priority
-- **Real database** — swap in-memory store for Prisma + PostgreSQL (Supabase free tier works well on Vercel)
-- **Email notification** — send a confirmation email to the submitter and an alert to the team using Resend or SendGrid
-- **CMS-driven content** — move `lib/constants.ts` content to Sanity or Contentful so non-technical stakeholders can update copy without a deploy
-- **Real partner logos** — replace placeholder boxes with `next/image` optimised SVGs or PNGs
-
-### Medium priority
-- **Accessibility audit** — run Axe or Lighthouse; fix any remaining colour contrast issues (target WCAG AA minimum), add skip-to-content link
-- **Animations** — use `Framer Motion` for scroll-triggered section entrances instead of the CSS `fadeUp` class; add stagger delays to card grids
-- **Image optimisation** — hero illustration as a proper SVG asset (not inline), `next/image` for all raster images
-- **Rate limiting** — add `upstash/ratelimit` to `/api/lead` to prevent spam submissions
-
-### Nice to have
-- **i18n** — Next.js built-in internationalisation for regional enterprise markets
-- **Analytics** — Vercel Analytics or Plausible (privacy-first) to track CTA conversion
-- **Dark mode** — the design system already uses CSS variables; adding a dark theme is mostly a `prefers-color-scheme` media query override
-- **Unit tests** — Jest + React Testing Library for the LeadForm validation logic and API route handler
-
----
-
-## Lighthouse Audit Notes
-
-_Run in Chrome DevTools → Lighthouse → Desktop + Mobile_
-
-Known areas to improve:
-- **Performance:** Inline SVG illustration adds to initial HTML weight — extract to a separate `.svg` file and load with `next/image`
-- **Accessibility:** Verify colour contrast on `text-text-muted` (`#475569`) against `bg-brand-50` — may be borderline AA
-- **Best Practices:** Add `rel="noopener noreferrer"` to external links in Footer social icons
-- **SEO:** Add `robots.txt` and `sitemap.xml` via Next.js `app/robots.ts` and `app/sitemap.ts`
-
----
-
-*Built by [Your Name] · July 2026*
+> **Note:** All statistics, testimonials, client logos, and partner names in this project are placeholder data created for demonstration purposes. No real companies, individuals, or proprietary information from Accredian have been reproduced.

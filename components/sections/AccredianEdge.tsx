@@ -6,103 +6,94 @@ export default function AccredianEdge() {
     <section
       id="accredian-edge"
       aria-labelledby="edge-heading"
-      className="py-20 lg:py-28 bg-bg relative overflow-hidden"
+      className="py-20 lg:py-32 bg-white relative overflow-hidden"
     >
-      {/* Background blobs */}
-      <div aria-hidden className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-brand-100/40 blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-accent-teal/10 blur-3xl" />
-      </div>
-
       <Container>
-        {/* Heading — mirrors reference exactly */}
-        <div className="text-center mb-16">
-          <h2 id="edge-heading" className="text-3xl sm:text-4xl font-extrabold text-text-base">
-            The <span className="text-gradient">SkillForge Edge</span>
+        {/* ── Heading ────────────────────────────────────────────── */}
+        <div className="text-center mb-24">
+          <h2 id="edge-heading" className="text-4xl sm:text-5xl font-extrabold text-slate-900">
+            The <span className="text-blue-600">Accredian Edge</span>
           </h2>
-          <p className="mt-3 text-text-muted text-base">
-            Key Aspects of{" "}
-            <span className="text-brand-600 font-semibold">Our Strategic Training</span>
+          <p className="mt-4 text-slate-600 text-lg sm:text-xl font-medium">
+            Key Aspects of <span className="text-blue-600">Our Strategic Training</span>
           </p>
         </div>
 
-        {/* Top: 4-col text features */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 relative z-10">
-          {EDGE_FEATURES.slice(0, 4).map((f, i) => (
-            <div
-              key={i}
-              className="group relative p-6 rounded-2xl bg-white border border-border hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300 card-shadow"
-            >
-              {/* Top accent */}
-              <div className="absolute top-0 left-6 right-6 h-[2px] rounded-full bg-gradient-to-r from-brand-500 to-accent-teal scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500" />
+        {/* ── Timeline Container ─────────────────────────────────── */}
+        {/* We use overflow-x-auto so it scrolls on mobile, but fits on huge screens */}
+        <div className="relative w-full max-w-7xl mx-auto overflow-x-auto pb-12 hide-scrollbar">
+          <div className="min-w-[1200px] relative">
+            
+            {/* The underlying dashed connecting line (straight, to anchor the circles) */}
+            <div 
+              className="absolute top-1/2 left-0 w-full h-[2px] -translate-y-1/2 border-t-2 border-dashed border-slate-300 z-0" 
+              aria-hidden
+            />
 
-              <div className="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-2xl mb-4 group-hover:bg-brand-600 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-brand-500/30 transition-all duration-300">
-                {f.icon}
-              </div>
-              <h3 className="font-bold text-text-base text-sm mb-2 group-hover:text-brand-700 transition-colors">
-                {f.title}
-              </h3>
-              <p className="text-xs text-text-muted leading-relaxed">{f.description}</p>
+            {/* The Nodes Grid */}
+            <div className="relative z-10 flex items-center justify-between">
+              {EDGE_FEATURES.map((feature, i) => {
+                const isUp = i % 2 === 0;
+                // Colors match the image's alternating pattern (Light blue for first, dark blue for rest, but let's make it look premium with gradients)
+                const isFirst = i === 0;
+                const circleBg = isFirst ? "bg-cyan-500" : "bg-blue-700";
+                const iconColor = "text-white";
+                
+                return (
+                  <div key={i} className="relative flex flex-col items-center w-[150px]">
+                    
+                    {/* Top Content Area */}
+                    <div className="h-[140px] flex flex-col justify-end pb-4 w-full relative">
+                      {isUp && (
+                        <div className="text-center animate-fade-up">
+                          <h3 className="font-bold text-slate-900 text-sm mb-2">{feature.title}</h3>
+                          <p className="text-xs text-slate-600 leading-snug">{feature.description}</p>
+                          {/* Connector Line down to circle */}
+                          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[2px] h-4 bg-blue-400" />
+                          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-blue-500" />
+                        </div>
+                      )}
+                    </div>
+
+                    {/* The Circle Node */}
+                    <div className="relative flex items-center justify-center w-full my-2">
+                      {/* Outer white thick border with shadow */}
+                      <div className="w-24 h-24 rounded-full bg-white shadow-[0_10px_25px_rgba(0,0,0,0.15)] flex items-center justify-center relative z-20 hover:scale-110 transition-transform duration-300">
+                        {/* Inner colored circle */}
+                        <div className={`w-20 h-20 rounded-full ${circleBg} flex items-center justify-center text-3xl shadow-inner`}>
+                          <span className={iconColor}>{feature.icon}</span>
+                        </div>
+                      </div>
+
+                      {/* Double Chevron Arrow pointing right (between circles, except the last one) */}
+                      {i < EDGE_FEATURES.length - 1 && (
+                        <div className="absolute -right-[45px] z-10 text-slate-300/80 flex">
+                          <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                          </svg>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Bottom Content Area */}
+                    <div className="h-[140px] flex flex-col justify-start pt-4 w-full relative">
+                      {!isUp && (
+                        <div className="text-center animate-fade-up">
+                          {/* Connector Line up to circle */}
+                          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[2px] h-4 bg-blue-700" />
+                          <div className="absolute top-4 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-blue-800" />
+                          
+                          <h3 className="font-bold text-slate-900 text-sm mt-2 mb-2">{feature.title}</h3>
+                          <p className="text-xs text-slate-600 leading-snug">{feature.description}</p>
+                        </div>
+                      )}
+                    </div>
+
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
-
-        {/* Bottom: circular icon flow — matches reference visual */}
-        <div className="relative z-10">
-          <p className="text-center text-sm font-semibold text-text-muted mb-10 tracking-wide uppercase">
-            Our Proven Approach to{" "}
-            <span className="text-brand-600">Learning Excellence</span>
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-0">
-            {EDGE_FEATURES.map((f, i) => (
-              <div key={i} className="flex items-center">
-                {/* Circle icon node */}
-                <div className="group flex flex-col items-center">
-                  {/* Label above (alternating top/bottom for visual interest) */}
-                  {i % 2 === 0 && (
-                    <p className="text-xs font-bold text-text-base mb-3 text-center max-w-[80px] leading-tight opacity-80">
-                      {f.title.split(" ")[0]}
-                    </p>
-                  )}
-                  {i % 2 !== 0 && <div className="mb-3 h-[18px]" />}
-
-                  {/* The circle */}
-                  <div
-                    className="w-16 h-16 rounded-full flex items-center justify-center text-2xl border-[3px] border-white shadow-lg group-hover:scale-110 transition-transform duration-300"
-                    style={{
-                      background: `linear-gradient(135deg, ${
-                        i % 3 === 0 ? "#2060f0,#1a4ed8"
-                        : i % 3 === 1 ? "#1a4ed8,#0891b2"
-                        : "#0891b2,#7c3aed"
-                      })`,
-                      boxShadow: "0 4px 20px rgba(32,96,240,0.25)",
-                    }}
-                  >
-                    <span className="text-xl">{f.icon}</span>
-                  </div>
-
-                  {i % 2 !== 0 && (
-                    <p className="text-xs font-bold text-text-base mt-3 text-center max-w-[80px] leading-tight opacity-80">
-                      {f.title.split(" ")[0]}
-                    </p>
-                  )}
-                  {i % 2 === 0 && <div className="mt-3 h-[18px]" />}
-                </div>
-
-                {/* Arrow connector */}
-                {i < EDGE_FEATURES.length - 1 && (
-                  <div className="flex items-center mx-1 sm:mx-2 text-brand-300" aria-hidden>
-                    <svg className="hidden sm:block w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M9 18l6-6-6-6"/>
-                    </svg>
-                    <svg className="sm:hidden w-5 h-5 rotate-90" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M9 18l6-6-6-6"/>
-                    </svg>
-                  </div>
-                )}
-              </div>
-            ))}
+            
           </div>
         </div>
       </Container>

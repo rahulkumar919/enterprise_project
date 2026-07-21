@@ -7,12 +7,12 @@ import type {
   TrustLogo,
 } from "./types";
 
-// ─── Navigation (matches reference site sections) ──────────────
+// ─── Navigation (matches mockup site sections) ──────────────
 export const NAV_LINKS: NavLink[] = [
   { label: "Home",          href: "#hero" },
   { label: "Stats",         href: "#stats" },
   { label: "Clients",       href: "#clients" },
-  { label: "Our Edge",      href: "#accredian-edge" },
+  { label: "Accredian Edge",href: "#accredian-edge" },
   { label: "CAT",           href: "#cat" },
   { label: "How It Works",  href: "#how-it-works" },
   { label: "FAQs",          href: "#faqs" },
@@ -58,9 +58,19 @@ export const EDGE_FEATURES = [
     description: "Programs customized to your organization's goals and challenges.",
   },
   {
+    icon: "🧑‍🏫",
+    title: "Expert Guidance",
+    description: "Learn from industry leaders with real-world success.",
+  },
+  {
     icon: "🔬",
     title: "Innovative Framework",
     description: "Proprietary methods for impactful, application-driven results.",
+  },
+  {
+    icon: "💻",
+    title: "Advanced Technology",
+    description: "State-of-the-art LMS for seamless learning experiences.",
   },
   {
     icon: "📚",
@@ -68,29 +78,14 @@ export const EDGE_FEATURES = [
     description: "Courses across industries, skill levels, and emerging fields.",
   },
   {
+    icon: "📈",
+    title: "Proven Impact",
+    description: "Trusted by leading organizations for measurable ROI.",
+  },
+  {
     icon: "🚚",
     title: "Flexible Delivery",
     description: "Online and offline options tailored to your needs.",
-  },
-  {
-    icon: "🤝",
-    title: "Expert Mentors",
-    description: "Industry practitioners who bring real-world experience to every session.",
-  },
-  {
-    icon: "📊",
-    title: "Measurable Impact",
-    description: "Real-time analytics and ROI dashboards for leadership visibility.",
-  },
-  {
-    icon: "🏅",
-    title: "Certifications",
-    description: "Globally recognised credentials that boost learner confidence and careers.",
-  },
-  {
-    icon: "🔄",
-    title: "Continuous Learning",
-    description: "Adaptive pathways that evolve with your team's growth and business needs.",
   },
 ];
 

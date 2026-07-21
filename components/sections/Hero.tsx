@@ -1,260 +1,215 @@
-"use client";
-
 import Image from "next/image";
-import Container from "@/components/ui/Container";
-
-// ── Small floating metric pill ─────────────────────────────
-function MetricBadge({
-  value, label, icon, position, delay, accent
-}: {
-  value: string; label: string; icon: React.ReactNode;
-  position: string; delay: string; accent: string;
-}) {
-  return (
-    <div
-      className={`absolute ${position} flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border border-white/70 animate-float ${delay} z-20`}
-      style={{ background: "rgba(255,255,255,0.88)", backdropFilter: "blur(20px)" }}
-    >
-      <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${accent}`}>
-        {icon}
-      </div>
-      <div>
-        <p className="text-base font-extrabold text-text-base leading-none">{value}</p>
-        <p className="text-[11px] text-text-muted font-medium mt-0.5">{label}</p>
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   return (
     <section
       id="hero"
       aria-label="Hero — SkillForge Enterprise"
-      className="relative overflow-hidden"
+      className="relative pt-2 pb-8 lg:pt-4 lg:pb-10 overflow-hidden"
       style={{
-        background: "linear-gradient(150deg, #eef4ff 0%, #f8faff 50%, #e0f2fe 100%)",
-        minHeight: "92vh",
-        display: "flex",
-        alignItems: "center",
+        background: "linear-gradient(160deg, #f0f6ff 0%, #ffffff 40%, #e0f2fe 100%)",
       }}
     >
-      {/* ── Background decoration ─────────────────────────── */}
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-        {/* Morphing blobs */}
-        <div className="absolute -top-32 -left-20 w-[520px] h-[520px] rounded-full opacity-40 animate-blob"
-          style={{ background: "radial-gradient(circle, #bbd4ff 0%, transparent 70%)" }} />
-        <div className="absolute top-20 right-0 w-[400px] h-[400px] rounded-full opacity-30 animate-blob delay-500"
-          style={{ background: "radial-gradient(circle, #a5f3fc 0%, transparent 70%)" }} />
-        <div className="absolute bottom-0 left-1/4 w-[360px] h-[360px] rounded-full opacity-25 animate-blob delay-300"
-          style={{ background: "radial-gradient(circle, #c4b5fd 0%, transparent 70%)" }} />
-
-        {/* Subtle dot grid */}
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: "radial-gradient(circle, #2060f0 1.5px, transparent 1.5px)",
-            backgroundSize: "36px 36px",
-          }} />
-      </div>
-
-      <Container>
-        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-10 xl:gap-16 items-center py-14 lg:py-20">
-
-          {/* ── LEFT: Copy ─────────────────────────────────── */}
-          <div className="text-center lg:text-left z-10">
-
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-6 lg:gap-8 items-center mb-4">
+          
+          {/* ── LEFT: Copy & CTAs ─────────────────────────────────── */}
+          <div className="max-w-2xl">
+            
             {/* Pill badge */}
-            <div className="inline-flex items-center gap-2.5 mb-6 px-4 py-2 rounded-full border animate-fade-up"
-              style={{
-                background: "rgba(255,255,255,0.75)",
-                backdropFilter: "blur(16px)",
-                borderColor: "rgba(32,96,240,0.2)",
-                boxShadow: "0 2px 12px rgba(32,96,240,0.08)",
-              }}>
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-              </span>
-              <span className="text-xs font-bold text-brand-700 tracking-widest uppercase">
-                Enterprise Learning Platform
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 mb-4">
+              <svg className="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+              <span className="text-xs font-bold text-blue-700 tracking-wider uppercase">
+                AI-Powered Learning Platform
               </span>
             </div>
 
             {/* Headline */}
-            <h1 className="text-[2.75rem] sm:text-5xl xl:text-[3.75rem] font-extrabold leading-[1.05] tracking-tight text-text-base animate-fade-up delay-100">
-              Upskill your{" "}
-              <span className="relative inline-block">
-                <span className="text-gradient-animated">entire workforce.</span>
-                {/* Underline decoration */}
-                <svg aria-hidden="true" className="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 300 8" preserveAspectRatio="none">
-                  <path d="M0 6 Q75 0 150 6 Q225 12 300 6" stroke="url(#ug)" strokeWidth="3" fill="none" strokeLinecap="round"/>
-                  <defs>
-                    <linearGradient id="ug" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#2060f0"/>
-                      <stop offset="100%" stopColor="#06b6d4"/>
-                    </linearGradient>
-                  </defs>
+            <h1 className="text-[2.5rem] sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.1] tracking-tight text-slate-900 mb-3">
+              Build a High-Performing Workforce with{" "}
+              <span className="relative inline-block text-blue-600 pb-2">
+                AI-Powered Learning.
+                {/* Wavy underline matching mockup */}
+                <svg className="absolute bottom-0 left-0 w-full h-3 text-blue-600" viewBox="0 0 100 12" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M0,6 Q10,0 20,6 T40,6 T60,6 T80,6 T100,6" />
                 </svg>
               </span>
-              {" "}At scale.
             </h1>
 
             {/* Sub-copy */}
-            <p className="mt-7 text-lg text-text-muted leading-relaxed max-w-xl mx-auto lg:mx-0 animate-fade-up delay-200">
-              SkillForge gives L&amp;D teams the infrastructure to design, deploy, and
-              measure learning programs for hundreds of employees — all from a single
-              dashboard. No more spreadsheets, five tools, or guesswork.
+            <p className="text-base lg:text-lg text-slate-600 leading-relaxed max-w-xl mb-6">
+              Upskill, engage, and empower your teams with personalized learning paths, real-time analytics, certifications, and enterprise-grade reporting — all in one platform.
             </p>
 
-            {/* Feature checkmarks */}
-            <ul className="mt-7 space-y-2.5 text-sm font-medium text-text-muted text-left inline-block animate-fade-up delay-300">
-              {[
-                "Curated curriculum built by industry experts",
-                "Live mentorship & cohort-based learning",
-                "Real-time analytics & ROI reporting",
-              ].map((f) => (
-                <li key={f} className="flex items-center gap-3">
-                  <span className="flex-shrink-0 w-5 h-5 rounded-full bg-brand-100 border border-brand-200 flex items-center justify-center">
-                    <svg className="w-3 h-3 text-brand-600" viewBox="0 0 12 12" fill="none">
-                      <path d="M2 6l2.5 2.5L10 3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-
             {/* CTAs */}
-            <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start animate-fade-up delay-400">
+            <div className="flex flex-col sm:flex-row items-center gap-4 mb-2">
               <a
                 href="#lead-form"
-                id="hero-cta-primary"
-                className="group relative inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-bold text-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/35"
-                style={{ background: "linear-gradient(135deg, #2060f0 0%, #1a4ed8 100%)" }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-[15px] font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/30"
               >
-                <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ background: "linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.2) 50%, transparent 65%)" }} />
-                <span className="relative">Get a Free Demo</span>
-                <svg className="relative w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                Start Free Trial
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </a>
 
               <a
-                href="#how-it-works"
-                id="hero-cta-secondary"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-text-base bg-white/80 border border-border hover:border-brand-300 hover:shadow-lg hover:bg-white transition-all duration-300 backdrop-blur-sm"
+                href="#demo"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-[15px] font-bold text-slate-800 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-colors shadow-sm"
               >
-                <svg className="w-4 h-4 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                See How It Works
+                <div className="w-6 h-6 rounded-full border border-blue-600 flex items-center justify-center text-blue-600">
+                  <svg className="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M4.018 14L14.41 9 4.018 4v10z" />
+                  </svg>
+                </div>
+                Watch Demo
               </a>
             </div>
 
-            {/* Social proof */}
-            <div className="mt-10 pt-8 border-t border-border/50 flex items-center gap-4 justify-center lg:justify-start animate-fade-up delay-500">
-              {/* Avatars */}
-              <div className="flex -space-x-2.5">
-                {["#2060f0","#06b6d4","#7c3aed","#f59e0b","#10b981"].map((c, i) => (
-                  <div key={i}
-                    className="w-9 h-9 rounded-full border-2 border-white flex items-center justify-center text-[11px] font-bold text-white shadow-sm"
-                    style={{ backgroundColor: c }}>
-                    {["PS","JR","AT","MK","SL"][i]}
-                  </div>
-                ))}
-              </div>
-              <div>
-                <p className="text-sm font-bold text-text-base">Trusted by 180+ enterprises</p>
-                <div className="flex items-center gap-1 mt-0.5">
-                  {[1,2,3,4,5].map(i => (
-                    <svg key={i} className="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                    </svg>
-                  ))}
-                  <span className="text-xs text-text-muted ml-1">4.9/5 rating</span>
-                </div>
-              </div>
+          </div>
+
+          {/* ── RIGHT: Image ─────────────────────────────────── */}
+          <div className="relative self-center lg:self-start lg:mt-4">
+            {/* Soft glow behind image */}
+            <div className="absolute inset-0 bg-blue-400/20 blur-3xl rounded-full" />
+            
+            <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl">
+              <Image
+                src="/hero-professionals.png"
+                alt="Enterprise learning professionals"
+                width={800}
+                height={600}
+                className="w-full object-cover object-top aspect-[16/11] max-h-[300px] lg:max-h-[380px]"
+                priority
+              />
             </div>
           </div>
 
-          {/* ── RIGHT: Image with floating metric badges ────── */}
-          <div className="relative flex justify-center lg:justify-end z-10 animate-scale-in delay-200">
+        </div>
 
-            {/* Image frame */}
-            <div className="relative w-full max-w-[500px]">
-              {/* Glow behind image */}
-              <div className="absolute -inset-4 rounded-[2rem] opacity-30 blur-2xl pointer-events-none"
-                style={{ background: "linear-gradient(135deg, #2060f0, #06b6d4, #7c3aed)" }} />
-
-              {/* The image */}
-              <div className="relative rounded-[1.75rem] overflow-hidden border border-white/60 shadow-2xl"
-                style={{ background: "linear-gradient(145deg, #dbeafe 0%, #e0f2fe 100%)" }}>
-                <Image
-                  src="/hero-professionals.png"
-                  alt="Enterprise learning professionals"
-                  width={520}
-                  height={500}
-                  className="w-full object-cover object-top"
-                  priority
-                />
-                {/* Subtle bottom vignette */}
-                <div className="absolute inset-x-0 bottom-0 h-20 pointer-events-none"
-                  style={{ background: "linear-gradient(to top, rgba(220,235,255,0.5), transparent)" }} />
+        {/* ── MIDDLE: Trusted Companies ─────────────────────────── */}
+        <div className="mb-6">
+          <p className="text-xs font-semibold text-slate-500 mb-3 text-center">Trusted by leading companies</p>
+          <div className="flex items-center justify-center flex-wrap gap-10 lg:gap-16 transition-all duration-500">
+            
+            {/* Reliance */}
+            <div className="flex flex-col items-center justify-center">
+              <div className="text-[#C6A24D] mb-1">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5z"/>
+                </svg>
               </div>
-
-              {/* Floating badge — TOP LEFT */}
-              <MetricBadge
-                position="top-5 -left-6 sm:-left-10"
-                value="94% avg"
-                label="Completion Rate"
-                delay="delay-300"
-                accent="bg-brand-50"
-                icon={
-                  <svg className="w-5 h-5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                  </svg>
-                }
-              />
-
-              {/* Floating badge — BOTTOM RIGHT */}
-              <MetricBadge
-                position="bottom-12 -right-6 sm:-right-10"
-                value="1,240"
-                label="Active learners"
-                delay="delay-500"
-                accent="bg-cyan-50"
-                icon={
-                  <svg className="w-5 h-5 text-accent-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                }
-              />
-
-              {/* Floating badge — BOTTOM LEFT */}
-              <MetricBadge
-                position="-bottom-4 left-4"
-                value="3 Live"
-                label="Cohorts running now"
-                delay="delay-700"
-                accent="bg-green-50"
-                icon={
-                  <svg className="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5.636 18.364a9 9 0 010-12.728m12.728 0a9 9 0 010 12.728M8.464 15.536a5 5 0 010-7.072m7.072 0a5 5 0 010 7.072M12 12h.01" />
-                  </svg>
-                }
-              />
+              <span className="font-serif text-[22px] leading-none text-[#231F20]">Reliance</span>
+              <span className="text-[10px] text-[#58595B]">Industries Limited</span>
             </div>
+
+            {/* HCL */}
+            <span className="font-sans text-[32px] font-black italic text-[#0074C8] tracking-tighter">HCL</span>
+
+            {/* IBM */}
+            <span 
+              className="font-sans text-[40px] font-black tracking-wider leading-none" 
+              style={{ 
+                backgroundImage: 'repeating-linear-gradient(0deg, #0F62FE, #0F62FE 3px, transparent 3px, transparent 5px)', 
+                WebkitBackgroundClip: 'text', 
+                WebkitTextFillColor: 'transparent' 
+              }}
+            >
+              IBM
+            </span>
+
+            {/* CRIF */}
+            <div className="flex flex-col items-center justify-center mt-2">
+              <div className="relative">
+                <span className="absolute -top-3 left-1 text-[#F28E2B]">
+                  <svg width="16" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12l-5.657 5.657-1.414-1.414L21.172 12l-4.243-4.243 1.414-1.414L24 12zM2.828 12l4.243 4.243-1.414 1.414L0 12l5.657-5.657L7.07 7.757 2.828 12zm6.96 9H7.66l6.552-18h2.128L9.788 21z"/></svg>
+                </span>
+                <span className="font-sans text-[32px] font-black italic text-[#004B87] tracking-tighter leading-none">CRIF</span>
+              </div>
+              <span className="text-[8px] italic text-[#004B87] font-semibold mt-1">Together to the next level</span>
+            </div>
+
+            {/* ADP */}
+            <span className="font-sans text-[42px] font-black text-[#D32729] tracking-tighter leading-none">ADP</span>
+
+            {/* Bayer */}
+            <div className="relative flex items-center justify-center w-[60px] h-[60px] rounded-full border-[3px] border-[#0091DF] shadow-sm">
+              <div className="absolute inset-0 rounded-full border-[3px] border-[#65B32E] rounded-br-none rounded-tl-none opacity-80" />
+              <div className="relative z-10 flex flex-col items-center justify-center text-[9px] font-bold text-[#00142A] leading-[1.05] tracking-widest mt-0.5">
+                <span>B</span>
+                <span>A</span>
+                <div className="flex w-full justify-center my-[1px]">
+                  <span className="-ml-1">B</span><span>A</span><span className="text-[#0091DF]">Y</span><span>E</span><span className="-mr-1">R</span>
+                </div>
+                <span>E</span>
+                <span>R</span>
+              </div>
+            </div>
+
           </div>
         </div>
-      </Container>
 
-      {/* Bottom wave */}
-      <div aria-hidden="true" className="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full block" preserveAspectRatio="none">
-          <path d="M0 56L1440 56L1440 24C1080 64 720 0 360 28C240 36 120 20 0 28Z" fill="white"/>
-        </svg>
+        {/* ── BOTTOM: Features Row ──────────────────────────────── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-10 border-t border-slate-200/60">
+          
+          {/* Feature 1 */}
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0">
+              <svg className="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 mb-1">Personalized Learning</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">AI-driven paths tailored to individual goals.</p>
+            </div>
+          </div>
+
+          {/* Feature 2 */}
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0">
+              <svg className="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+              </svg>
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 mb-1">Real-time Analytics</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">Track progress and measure impact instantly.</p>
+            </div>
+          </div>
+
+          {/* Feature 3 */}
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0">
+              <svg className="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 mb-1">Enterprise Security</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">Bank-level security and compliance guaranteed.</p>
+            </div>
+          </div>
+
+          {/* Feature 4 */}
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0">
+              <svg className="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 mb-1">Scalable Platform</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">Built to grow with your organization.</p>
+            </div>
+          </div>
+
+        </div>
+
       </div>
     </section>
   );
